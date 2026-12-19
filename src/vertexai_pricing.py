@@ -13,17 +13,20 @@ Usage
 
 from __future__ import annotations
 
+import http.client
 import json
 import logging
 import re
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.request import Request, urlopen
+
+from src.safe_outbound import OutboundRefused, fetch
 
 logger = logging.getLogger("vertexai_pricing")
 
 _PRICING_URL = "https://cloud.google.com/vertex-ai/generative-ai/pricing"
+_MAX_PAGE_BYTES = 16 * 1024 * 1024  # the live page is a few MB of HTML; the helper default (5 MB) is too tight
 _PROJECT_ROOT = Path(__file__).parent.parent
 CACHE_JSON_PATH = _PROJECT_ROOT / "pricing" / "vertexai_pricing_cache.json"
 CACHE_MD_PATH = _PROJECT_ROOT / "pricing" / "vertexai_pricing.md"
@@ -230,21 +233,24 @@ def fetch_and_cache() -> dict[str, dict[str, float]]:
     """
     logger.info("ℹ️ Fetching Vertex AI pricing from %s", _PRICING_URL)
 
-    req = Request(
-        _PRICING_URL,
-        headers={
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/123.0.0.0 Safari/537.36"
-            )
-        },
-    )
     try:
-        with urlopen(req, timeout=30) as resp:
-            html_content: str = resp.read().decode("utf-8", errors="replace")
-    except Exception as exc:
+        resp = fetch(
+            _PRICING_URL,
+            headers={
+                "User-Agent": (
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) "
+                    "Chrome/123.0.0.0 Safari/537.36"
+                )
+            },
+            timeout=30,
+            max_body=_MAX_PAGE_BYTES,
+        )
+    except (OutboundRefused, OSError, http.client.HTTPException) as exc:
         raise RuntimeError(f"Failed to fetch pricing page: {exc}") from exc
+    if resp.status != 200:
+        raise RuntimeError(f"Failed to fetch pricing page: HTTP {resp.status}")
+    html_content: str = resp.body.decode("utf-8", errors="replace")
 
     parser = _PricingParser()
     parser.feed(html_content)

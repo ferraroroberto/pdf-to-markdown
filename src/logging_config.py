@@ -225,7 +225,7 @@ def log_api_timing(
     """
     total_tokens = input_tokens + output_tokens
     logger.info(
-        "API %s completed in %.2fs — model=%s, tokens=%s (in=%s, out=%s)",
+        "API %s completed in %.2fs — model=%s, usage=%s (in=%s, out=%s)",
         step_label, latency_s, model,
         f"{total_tokens:,}", f"{input_tokens:,}", f"{output_tokens:,}",
     )
