@@ -313,15 +313,17 @@ def render_log_box(log_id: str, lines: list[str]) -> None:
     element (e.g. ``"ex_log_box"`` vs ``"bt_log_box"``).
     """
     log_html = _html.escape("\n".join(lines))
+    box_id = _html.escape(log_id)
+    # security-exempt: every interpolated value is html.escape'd above and the rest is markup written here
     st.markdown(
         f"""<div style="margin-bottom:1rem">
             <div style="font-size:1.1rem;font-weight:600;margin-bottom:0.5rem">Execution Log</div>
-            <div id="{log_id}" style="height:320px;overflow:auto;background:#0d1117;border:1px solid #30363d;
+            <div id="{box_id}" style="height:320px;overflow:auto;background:#0d1117;border:1px solid #30363d;
                 border-radius:6px;padding:12px 16px;font-family:'SFMono-Regular',Consolas,monospace;
                 font-size:0.78rem;line-height:1.55;white-space:pre;color:#e6edf3">{log_html}</div>
         </div>
         <script>
-            var el = document.getElementById("{log_id}");
+            var el = document.getElementById("{box_id}");
             if (el) el.scrollTop = el.scrollHeight;
         </script>""",
         unsafe_allow_html=True,

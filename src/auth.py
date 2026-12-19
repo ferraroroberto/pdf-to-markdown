@@ -75,8 +75,8 @@ def build_client(auth_mode: str, project_id: str, location: str) -> object:
                 "Set it in your .env file or export it before running."
             )
         logger.info("ℹ️ Authenticating via Vertex AI Express Mode (API key)")
-        logger.debug("API key present (%d chars), project=%s, location=%s",
-                      len(api_key), project_id, location)
+        logger.debug("Express Mode selected, project=%s, location=%s",
+                     project_id, location)
         # Mirror the *active* machine profile into the process environment on
         # every call — never ``setdefault``.  This process is long-lived (the
         # Streamlit app), so a setdefault pins the first profile's values for

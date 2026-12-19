@@ -191,6 +191,7 @@ def render_result(result_payload: tuple, output_path: Path) -> None:
             st.info("Extraction only — no refinement passes were run.")
 
     with st.expander("Markdown preview", expanded=True):
+        # security-exempt: _markdown_preview_html html.escape's the document text before wrapping it
         st.markdown(
             _markdown_preview_html(result.markdown),
             unsafe_allow_html=True,

@@ -492,6 +492,17 @@ Run with coverage:
 .venv\Scripts\python.exe -m pytest testing/ --cov=src --cov-report=term-missing
 ```
 
+### The gate
+
+One command runs the tests and the security ratchet (`ruff`, `semgrep`, `pip-audit` and `gitleaks`, listed in `.fleet.toml`; `semgrep` and `pip-audit` run from `PATH`, `ruff` from the venv):
+
+```bash
+.venv\Scripts\python.exe -m pytest testing/ tests/ -q
+.venv\Scripts\python.exe scripts/run_ratchets.py
+```
+
+The security baseline (`.ratchets/security.json`) is empty: a finding fails the gate, and a reviewed false hit carries a `security-exempt: <reason>` comment. Rules and tools: `docs/security-ratchet.md`. Outbound fetches go through `src/safe_outbound.py`; `tests/security/` holds the behaviour contract (this app has no webhook or WebSocket route, so only the redirect check applies).
+
 ---
 
 ## Sharing the App — How to Make It Accessible from Another Computer

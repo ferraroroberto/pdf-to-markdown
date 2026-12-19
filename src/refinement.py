@@ -626,7 +626,7 @@ def run_conversion(
     }
 
     logger.info(
-        "ℹ️ %s complete — %d refinement(s), verdict=%s, total tokens=%s",
+        "ℹ️ %s complete — %d refinement(s), verdict=%s, total usage=%s",
         display_name, len(track_record), final_verdict, f"{total_tokens:,}",
     )
     logger.debug(
