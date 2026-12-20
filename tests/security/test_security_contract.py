@@ -1,9 +1,11 @@
 """Remote-control security contract for this app (docs/security-ratchet.md, "Safe remote control").
 
 The one outbound fetch (the Vertex AI pricing page) goes through `safe_outbound.fetch`, so the
-redirect check runs against that helper. The app has no webhook route and no WebSocket, so the
-replay and socket-ticket checks do not apply and are not wired in.
+redirect check runs against that helper.
 """
+
+# security-contract-exempt: replay: the app is a Streamlit tool with no webhook route, so no signed delivery arrives to replay
+# security-contract-exempt: ticket: the app opens no WebSocket of its own and mints no socket ticket, so there is nothing to redeem once
 
 from __future__ import annotations
 
