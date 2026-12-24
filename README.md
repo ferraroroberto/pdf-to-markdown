@@ -501,7 +501,7 @@ One command runs the tests and the security ratchet (`ruff`, `semgrep`, `pip-aud
 .venv\Scripts\python.exe scripts/run_ratchets.py
 ```
 
-The security baseline (`.ratchets/security.json`) is empty: a finding fails the gate, and a reviewed false hit carries a `security-exempt: <reason>` comment. Rules and tools: `docs/security-ratchet.md`. Outbound fetches go through `src/safe_outbound.py`; `tests/security/` holds the behaviour contract (this app has no webhook or WebSocket route, so only the redirect check applies; the replay and ticket controls carry reasoned `security-contract-exempt` markers, and `require_contract = true` in `.fleet.toml` fails the gate if the contract is emptied).
+The security baseline (`.ratchets/security.json`) is empty: a finding fails the gate, and a reviewed false hit carries a `security-exempt: <reason>` comment. Rules and tools: `docs/security-ratchet.md`. Outbound fetches go through `src/safe_outbound.py`; `tests/api/security/` holds the behaviour contract (this app has no webhook or WebSocket route, so only the redirect check applies; the replay and ticket controls carry reasoned `security-contract-exempt` markers, and `require_contract = true` in `.fleet.toml` fails the gate if the contract is emptied).
 
 ---
 
