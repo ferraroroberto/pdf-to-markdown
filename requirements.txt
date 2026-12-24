@@ -1,23 +1,23 @@
 # Core
-pymupdf
-pywin32; sys_platform == "win32"
-click
-rich
+pymupdf>=1.27
+pywin32>=312  ; sys_platform == "win32"
+click>=8.4
+rich>=15.0
 
 # Office-document pre-conversion (Linux/Unix path; Windows uses the Office COM API)
-docling
+docling>=2.102
 
 # Hub Gemini backend (default) — routes PDFs through the local LLM hub
 # (http://127.0.0.1:8000) via the Anthropic SDK shape with document blocks.
-anthropic
+anthropic>=0.109
 
 # Vertex AI backend (fallback — install to enable direct Gemini extraction)
-google-genai
-python-dotenv
+google-genai>=2.8
+python-dotenv>=1.2
 
 # Streamlit UI
-streamlit
+streamlit>=1.58
 
 # Dev/test
-pytest
-pytest-cov
+pytest>=9.1
+pytest-cov>=7.1

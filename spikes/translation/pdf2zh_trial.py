@@ -67,6 +67,7 @@ def glossary_to_csv(glossary_json: Path, dest: Path) -> int:
     terms: dict[str, str] = data.get("terms", {})
     dest.parent.mkdir(parents=True, exist_ok=True)
     with dest.open("w", encoding="utf-8", newline="") as fh:
+        # security-exempt: the translator reads this glossary, so a term keeps its exact text
         writer = csv.DictWriter(fh, fieldnames=["source", "target", "tgt_lng"])
         writer.writeheader()
         for source, target in terms.items():
