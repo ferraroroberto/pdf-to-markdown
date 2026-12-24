@@ -494,7 +494,7 @@ Run with coverage:
 
 ### The gate
 
-One command runs the tests and the security ratchet (`ruff`, `semgrep`, `pip-audit` and `gitleaks`, listed in `.fleet.toml`; `semgrep` and `pip-audit` run from `PATH`, `ruff` from the venv):
+One command runs the tests and the security ratchet (`ruff`, `semgrep`, `pip-audit` and `gitleaks`, listed in `.fleet.toml`; `semgrep`, `pip-audit` and `gitleaks` run from `PATH`, `ruff` from the venv):
 
 ```bash
 .venv\Scripts\python.exe -m pytest testing/ tests/ -q

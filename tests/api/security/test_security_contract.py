@@ -10,7 +10,7 @@ redirect check runs against that helper.
 from __future__ import annotations
 
 from src.safe_outbound import OutboundRefused, fetch
-from tests.security._security_contract import assert_redirect_to_metadata_refused
+from tests.api.security._security_contract import assert_redirect_to_metadata_refused
 
 
 def test_a_redirect_to_the_metadata_address_is_refused() -> None:
